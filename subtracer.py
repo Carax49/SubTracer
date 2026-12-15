@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from sources import SOURCES
 
+from utils.domain import normalize_input_domain
 from utils.output import list_sources, save_to_file
 from utils.output import RESET_COLOR, rgb_ansi, source_color, tool_name_color
 from utils.dns_resolver import resolve_subdomains, DNS_THREADS
@@ -110,6 +111,7 @@ def run_sources(domain, sources, retries, timeout, verbose, thread, silent=False
                 source = futures[f]
                 try:
                     subs = f.result() or set()
+                    
                 except Exception as e:
                     if verbose:
                         print(f"[!] [{source_color(source)}] Unexpected error: {e}, skipping...\n")
@@ -157,6 +159,8 @@ def main():
 
     if args.silent:
         args.verbose = False
+
+    args.domain = normalize_input_domain(args.domain)
 
     starting(args.domain, len(sources), args.thread, args.retries, args.timeout)
 

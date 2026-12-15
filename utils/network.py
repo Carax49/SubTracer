@@ -74,7 +74,7 @@ def request_with_retry(url, method="GET", params=None, headers=None, json=None,
 
                 else:
                     if verbose:
-                        print(f"[{attempt}/{retries}] [{source_color(source_name)}] HTTP 429 (no Retry-After), backing off...\n")
+                        print(f"[{attempt}/{retries}] [{source_color(source_name)}] HTTP 429 (no Retry-After headers), backing off...\n")
 
             elif status_code not in RETRYABLE_STATUS:
                 if verbose:

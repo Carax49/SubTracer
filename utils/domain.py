@@ -8,6 +8,20 @@ def normalize_host(host):
 
     return host or None
 
+def normalize_input_domain(domain):
+    if not domain:
+        return None
+
+    domain = domain.lower()
+    domain = domain.strip().rstrip('/')
+
+    if domain.startswith("http://"):
+        domain = domain[7:]
+    elif domain.startswith("https://"):
+        domain = domain[8:]
+
+    return domain
+
 def is_valid_subdomain(host, domain):
     if not host or "@" in host or " " in host:
         return False
