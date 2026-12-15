@@ -2,16 +2,11 @@ def normalize_host(host):
     if not host:
         return None
 
-    if host.startswith("http://"):
-        host = host[7:]
-    elif host.startswith("https://"):
-        host = host[8:]
-
-    host = host.strip().lower().rstrip(".").rstrip("/")
+    host = host.strip().lower().rstrip(".")
     if host.startswith("*."):
         host = host[2:]
 
-    return host
+    return host or None
 
 def is_valid_subdomain(host, domain):
     if not host or "@" in host or " " in host:
