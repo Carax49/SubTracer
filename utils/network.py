@@ -11,7 +11,6 @@ USER_AGENT = "SubTracer/1.0"
 RETRYABLE_STATUS = [408, 425, 429, 500, 502, 503, 504]
 MAX_RETRY_AFTER = 120
 
-# Query parameters whose values must never be printed (API keys in the URL)
 SENSITIVE_PARAMS = {"key", "apikey", "api_key", "token"}
 
 

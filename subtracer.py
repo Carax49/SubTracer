@@ -8,6 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from sources import SOURCES
 
+from utils.domain import normalize_host, is_valid_subdomain
 from utils.output import list_sources, save_to_file
 from utils.output import RESET_COLOR, rgb_ansi, source_color, tool_name_color
 from utils.dns_resolver import resolve_subdomains, DNS_THREADS
@@ -157,6 +158,8 @@ def main():
 
     if args.silent:
         args.verbose = False
+
+    args.domain = normalize_host(args.domain)
 
     starting(args.domain, len(sources), args.thread, args.retries, args.timeout)
 
