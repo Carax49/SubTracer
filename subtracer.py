@@ -111,7 +111,7 @@ def run_sources(domain, sources, retries, timeout, verbose, thread, silent=False
                 source = futures[f]
                 try:
                     subs = f.result() or set()
-                    
+
                 except Exception as e:
                     if verbose:
                         print(f"[!] [{source_color(source)}] Unexpected error: {e}, skipping...\n")
@@ -179,10 +179,10 @@ def main():
     for sub in all_subdomains:
         print(sub)
 
-    print(f"\n[*] [{tool_name_color(TOOL_NAME)}] Found {len(all_subdomains)} subdomain(s)")
+    print(f"\n[*] [{tool_name_color(TOOL_NAME)}] Found {len(all_subdomains)} subdomain(s)\n")
 
     if args.output_file and save_to_file(all_subdomains, args.output_file):
-        print(f"[*] [{tool_name_color(TOOL_NAME)}] Saved results to {os.path.abspath(args.output_file)}")
+        print(f"[*] [{tool_name_color(TOOL_NAME)}] Saved results to {os.path.abspath(args.output_file)}\n")
 
 if __name__ == "__main__":
     try:
