@@ -1,3 +1,5 @@
+from urllib.parse import urlparse
+
 def normalize_host(host):
     if not host:
         return None
@@ -12,13 +14,16 @@ def normalize_input_domain(domain):
     if not domain:
         return None
 
-    domain = domain.lower()
-    domain = domain.strip().rstrip('/')
+    domain = domain.strip().lower()
+    if '://' not in domain:
+        domain = 'http://' + domain
 
-    if domain.startswith("http://"):
-        domain = domain[7:]
-    elif domain.startswith("https://"):
-        domain = domain[8:]
+    domain = urlparse(domain).hostname
+    if not domain:
+        return None
+
+    if domain.startswith('www.'):
+        domain = domain[4:]
 
     return domain
 
